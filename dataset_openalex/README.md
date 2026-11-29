@@ -1,6 +1,5 @@
 # Dataset: Kolaborasi Riset Peneliti Indonesia (OpenAlex)
 
-**Dibuat oleh:** [Tim GSD]
 **Tanggal scraping:** 2026-11-29
 **Sumber:** OpenAlex API (https://api.openalex.org)
 
