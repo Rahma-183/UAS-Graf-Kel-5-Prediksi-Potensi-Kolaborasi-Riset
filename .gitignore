@@ -1,0 +1,13 @@
+# File soal & template lokal 
+UAS-GSD26.docx
+GSD_Template-Proposal.docx
+openalex_indonesia_research_collab.zip
+*.docx
+~$*
+
+# Cache & file sementara
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
