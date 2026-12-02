@@ -1,0 +1,13 @@
+Metrik ENA,Nilai
+Total Node UNESA / Aktif Berkolaborasi Internal,"10,000 / 729 (7.29%)"
+Node UNESA Terisolasi (Tanpa Ko-author Internal),"9,271 (92.71%)"
+Edge Ko-author Internal UNESA-UNESA,"2,166"
+Sparsity Graf UNESA (Seluruh 10.000 Node),99.99567% (Density: 4.332433e-05)
+Density Graf UNESA Aktif (Subgraf Terhubung),0.00816
+Derajat (Aktif): Mean / Median / Max,5.94 / 4.0 / 48
+Connected Components (Aktif) & Giant Component,34 komponen | Giant: 628 node (86.1%)
+Average Clustering Coefficient (Aktif),0.6538
+Degree Assortativity Coefficient (Aktif),0.2931
+"Homophily / Heterophily Rate (Domain Ilmu, UNESA-UNESA)","Homophily: 84.35% | Heterophily: 15.65% (n=2,166)"
+"Homophily / Heterophily Rate (Field/Bidang, UNESA-UNESA)","Homophily: 57.66% | Heterophily: 42.34% (n=2,166)"
+Homophily / Heterophily Rate (Afiliasi UNESA vs Eksternal),Internal UNESA: 37.44% | Lintas Institusi: 62.56%

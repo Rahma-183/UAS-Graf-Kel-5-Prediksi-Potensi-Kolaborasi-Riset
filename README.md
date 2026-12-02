@@ -13,108 +13,129 @@ Program Studi S1 Sains Data, Fakultas Matematika dan Ilmu Pengetahuan Alam — *
 | Anggota 2 | Kartika Nur Savira | `24031554049` |
 | Anggota 3 | Maria Agatha Tetri Metrajati | `24031554189` |
 
-Dokumen proposal lengkap dapat dilihat pada [Proposal.pdf](Proposal.pdf).
+Dokumen proposal lengkap dapat dilihat pada [Proposal Project Akhir_GSD Kelompok 5.pdf](Proposal%20Project%20Akhir_GSD%20Kelompok%205.pdf).
 
 ---
 
 ## Ringkasan Proyek
 - **Judul Lengkap:** *Prediksi Potensi Kolaborasi Riset dan Pemetaan Kepakaran Dosen atau Peneliti Universitas Negeri Surabaya Menggunakan Heterogeneous Graph Neural Networks Berbasis Data OpenAlex*
 - **Bidang Unggulan UNESA:** Kependidikan Tinggi (*Higher Education Research Network*)
-- **Permasalahan Graf:** *Link Prediction* (memprediksi potensi kolaborasi riset baru antarpeneliti secara temporal)
+- **Permasalahan Graf:** *Link Prediction* (memprediksi potensi kolaborasi riset baru internal **UNESA–UNESA** secara temporal)
 - **Pertanyaan Penelitian:** Bagaimana kinerja arsitektur *Heterogeneous Graph Neural Networks* (GraphSAGE/GAT) dalam memprediksi potensi kolaborasi riset baru antarpeneliti UNESA berdasarkan struktur relasi penulis, publikasi, dan bidang ilmu secara temporal?
-- **Sumber Data:** Akuisisi mandiri (*scraping*, *cleaning*, *archiving*) melalui **OpenAlex REST API** dengan fokus **10.000 peneliti Universitas Negeri Surabaya (`I23758234`)** dan publikasi artikel jurnal periode **2020–2026**.
+- **Sumber Data:** Akuisisi mandiri (*scraping*, *cleaning*, *archiving*) melalui **OpenAlex REST API** dengan cakupan afiliasi **Universitas Negeri Surabaya (`I23758234`)** untuk publikasi artikel jurnal periode **2020–2026** yang **terkurasi khusus terindeks Scopus** (filter gabungan 37.503 ISSN Scopus aktif `dhimmel/scopus` dan status CWTS Core OpenAlex).
 
 ### Tujuan Penelitian
-1. Menyusun, membersihkan, dan memublikasikan dataset terbuka jejaring riset dosen UNESA periode 2020–2026 dari OpenAlex REST API.
+1. Menyusun, membersihkan, dan memublikasikan dataset terbuka jejaring riset dosen UNESA terindeks Scopus periode 2020–2026 dari OpenAlex REST API.
 2. Memodelkan publikasi ilmiah UNESA sebagai *Heterogeneous Knowledge Graph* dengan tiga jenis simpul (`Author`, `Work`, `Topic`) beserta relasi dan fitur atributnya.
 3. Melatih *Heterogeneous Graph Neural Networks* (GraphSAGE/GAT) untuk *link prediction* dengan skema *temporal split*: data latih **2020–2024** dan data uji **2025–2026**.
-4. Mengevaluasi performa prediksi kolaborasi menggunakan **AUC-ROC**, **Average Precision (AP)**, dan **Hits@K**, serta menyusun daftar rekomendasi kolaborasi riset lintas prodi/fakultas dan peta kepakaran dosen UNESA.
+4. Mengevaluasi prediksi kolaborasi menggunakan **AUC-ROC**, **Average Precision (AP)**, dan **Hits@K**, lalu menyusun rekomendasi kolaborasi riset internal serta peta kepakaran dosen UNESA.
 
 ---
 
 ## Struktur Repositori
 ```text
 .
-├── Proposal.pdf                              # Dokumen proposal proyek UAS GSD
-├── openalex_scraping.ipynb                   # Notebook scraping, cleaning, EDA awal, & archiving
-├── README.md                                 # Dokumentasi proyek
-├── dataset_openalex/                         # Dataset utama OpenAlex (2020–2026)
-│   ├── authors.csv                           # 10.000 node peneliti UNESA
-│   ├── works.csv                             # 9.994 node publikasi artikel (2020–2026)
-│   ├── author_work_edges.csv                 # 27.999 edge Author → Work
-│   ├── coauthor_edges.csv                    # 24.384 edge Co-authorship berbobot
-│   ├── concept_edges.csv                     # 29.982 edge Work → Topic/Concept
-│   ├── eda_overview.png                      # Visualisasi ringkasan EDA awal
-│   ├── mini_ontology.png                     # Visualisasi sub-graf ontologi
-│   └── README.md                             # Dokumentasi detail skema dataset
-└── dataset_openalex_scopus/                  # Subset dataset terkurasi Scopus
-    ├── authors.csv                           # 10.000 node peneliti
-    ├── works.csv                             # 944 node publikasi
-    ├── author_work_edges.csv                 # 4.808 edge Author → Work
-    ├── coauthor_edges.csv                    # 5.786 edge Co-authorship berbobot
-    ├── concept_edges.csv                     # 2.832 edge Work → Topic/Concept
-    ├── eda_overview.png                      # Visualisasi ringkasan EDA subset Scopus
-    └── mini_ontology.png                     # Visualisasi sub-graf ontologi subset Scopus
+├── Proposal Project Akhir_GSD Kelompok 5.pdf   # Dokumen proposal proyek UAS GSD
+├── openalex_scraping.ipynb                     # Notebook akuisisi data (scraping, filter Scopus, cleaning)
+├── main_gnn_link_prediction.ipynb              # Notebook utama (Graf, ENA, SBERT, Training, & Tuning GNN)
+├── README.md                                   # Dokumentasi proyek & progres kemajuan
+├── dataset_openalex/                           # Arsip dataset awal OpenAlex (sebelum kurasi Scopus)
+├── dataset_openalex_scopus/                    # Dataset final terkurasi Scopus (2020–2026)
+│   ├── authors.csv                             # 10.000 profil peneliti UNESA
+│   ├── works.csv                               # 944 publikasi artikel jurnal terindeks Scopus
+│   ├── author_work_edges.csv                   # 4.808 relasi Author → Work
+│   ├── coauthor_edges.csv                      # 5.786 relasi Co-authorship berbobot (2.166 internal UNESA)
+│   ├── concept_edges.csv                       # 2.832 relasi Work → Topic (749 topik unik)
+│   ├── eda_overview.png                        # Ringkasan EDA awal dataset Scopus
+│   ├── mini_ontology.png                       # Sub-graf ontologi awal
+│   └── outlier_visualization.png               # Visualisasi deteksi outlier (aturan IQR)
+└── outputs/                                    # Visualisasi & tabel hasil ENA, pelatihan, dan tuning
+    ├── 01_ontology_graph.png                   # Ilustrasi ontologi graf pengetahuan
+    ├── 02_ena_centrality_distribution.png      # Distribusi derajat & top-10 centrality (ENA)
+    ├── 03_ena_coauthor_network.png             # Visualisasi subgraf Giant Component (ENA)
+    ├── 04_ena_homophily_temporal.png           # Homophily/heterophily rate & distribusi temporal (ENA)
+    ├── 05_gnn_architecture.png                 # Ilustrasi arsitektur Heterogeneous GraphSAGE
+    ├── 06_training_validation_curves.png       # Kurva Loss, AUC-ROC, & AP (Train vs Validasi - Awal)
+    ├── 06b_tuned_train_val_curves.png          # Kurva Train vs Validasi (Baseline vs Tuned)
+    ├── 07_ablation_tuning.png                  # Hasil hyperparameter tuning (GNN Design Space)
+    ├── ena_summary.csv                         # Ringkasan metrik ENA
+    ├── ena_top_centrality.csv                  # Top-20 peneliti UNESA berdasarkan centrality
+    ├── train_val_metrics_summary.csv           # Metrik akhir fase latih vs validasi & diagnosis temuan
+    └── tuning_results.csv                      # Rekap 15 konfigurasi tuning GNN Design Space
 ```
 
 ---
 
-## Ontologi & Skema Knowledge Graph
-Graf pengetahuan heterogen dibangun dari relasi antar-tabel dengan **3 jenis simpul (*node*)** dan **3 jenis busur (*edge*)**:
+## Spesifikasi Graf Pengetahuan yang Termodelkan
+Graf pengetahuan heterogen dibangun dari `dataset_openalex_scopus/` dengan **3 jenis simpul (*node*)** dan **3 jenis busur (*edge*)**:
 
-### Jenis Simpul & Fitur Dasar
-| Simpul | Keterangan | Fitur Utama (Kolom CSV) | Key |
-|---|---|---|---|
-| `Author` | Peneliti / Dosen | `works_count`, `cited_by_count`, `h_index`, `i10_index`, `2yr_mean_citedness`, `top_concepts` | `author_id` |
-| `Work` | Publikasi Artikel | `title`, `publication_year`, `cited_by_count`, `type`, `is_open_access`, `n_authors`, `keywords` | `work_id` |
-| `Topic` | Topik / Bidang Ilmu | `topic_name`, `field`, `domain` | `topic_id` |
+### Jumlah Simpul & Fitur
+| Simpul | Jumlah | Fitur Utama (Kolom CSV + Rekayasa Fitur) | Key |
+|---|---:|---|---|
+| `Author` | 11.933 *(10.000 UNESA + 1.933 eksternal)* | `works_count`, `cited_by_count`, `h_index`, `i10_index`, `2yr_mean_citedness` (`log1p` + normalisasi) + *Sentence-BERT* (`all-MiniLM-L6-v2`) dari `top_concepts` & judul karya | `author_id` |
+| `Work` | 944 | `publication_year`, `cited_by_count` (`log1p` + normalisasi), `is_open_access`, `n_authors` + *Sentence-BERT* dari `title` & `keywords` | `work_id` |
+| `Topic` | 749 *(159 field, 4 domain)* | *Sentence-BERT* dari hierarki `topic_name`, `field`, dan `domain` | `topic_id` |
 
-### Jenis Busur (*Edge*)
-| Busur | Arah Relasi | Keterangan |
-|---|---|---|
-| `AUTHORED` | `Author → Work` | Menunjukkan kontribusi peneliti pada suatu publikasi (dilengkapi posisi penulis & tahun terbit) |
-| `HAS_TOPIC` | `Work → Topic` | Menghubungkan publikasi dengan 3 topik teratas beserta skor, bidang (*field*), dan *domain* |
-| `COAUTHOR_WITH` | `Author ↔ Author` | Relasi kolaborasi antarpeneliti dengan bobot `collab_count` (jumlah publikasi bersama) |
+### Jumlah Busur (*Edge*)
+| Busur | Arah Relasi | Jumlah | Keterangan |
+|---|---|---:|---|
+| `AUTHORED` | `Author → Work` | 4.808 | Kontribusi peneliti pada publikasi Scopus 2020–2026 |
+| `HAS_TOPIC` | `Work → Topic` | 2.832 | 3 topik teratas per publikasi berbobot `topic_score` |
+| `COAUTHOR_WITH` | `Author ↔ Author` | 5.786 | 2.166 internal UNESA–UNESA & 3.620 lintas institusi (berbobot `collab_count`) |
 
-![Mini Ontologi Graf](dataset_openalex/mini_ontology.png)
-
----
-
-## Ringkasan & Karakteristik Dataset
-### 1. Jumlah Baris Data Utama (`dataset_openalex/`)
-| Entitas / Relasi | File | Jumlah Baris |
-|---|---|---:|
-| Simpul Peneliti (`Author`) | `dataset_openalex/authors.csv` | 10.000 |
-| Simpul Publikasi (`Work`) | `dataset_openalex/works.csv` | 9.994 |
-| Busur `Author → Work` | `dataset_openalex/author_work_edges.csv` | 27.999 |
-| Busur `Author ↔ Author` (`Co-authorship`) | `dataset_openalex/coauthor_edges.csv` | 24.384 |
-| Busur `Work → Topic` | `dataset_openalex/concept_edges.csv` | 29.982 |
-
-> Selain dataset utama di atas, tersedia pula subset `dataset_openalex_scopus/` berisi 10.000 `authors`, 944 `works`, 4.808 `author_work_edges`, 5.786 `coauthor_edges`, dan 2.832 `concept_edges`.
-
-### 2. Aspek Khusus Dataset
-- **Sparsity Tinggi (99,82% – 99,99%):** Derajat ko-author per peneliti memiliki median 3 (rata-rata 3,49), dan sebanyak 5.549 peneliti belum memiliki ko-author (*cold-start*), serta 89,5% pasangan ko-author hanya berkolaborasi 1 kali.
-- **Class Imbalance Ekstrem (~1 : 54.000):** Pada graf latih ($\le 2024$), terdapat ~38,4 juta kemungkinan pasangan peneliti, sedangkan kolaborasi baru yang dapat diuji secara *transductive* pada periode uji (2025–2026) hanya 1.095 pasangan. Selain itu, ~84% kolaborasi baru pada 2025–2026 melibatkan minimal satu peneliti baru (*inductive*).
-- **Distribusi Miring ke Kanan (*Right-Skewed*) & Outlier:** Variabel numerik seperti `works_count`, `cited_by_count`, dan `h_index` memiliki ketimpangan tinggi (nilai Gini sitasi publikasi 0,47). Outlier tidak dibuang karena merepresentasikan peneliti produktif (*hub*), melainkan ditangani dengan transformasi `log1p` dan normalisasi.
-
-![EDA Overview](dataset_openalex/eda_overview.png)
+![Ontologi Graf Pengetahuan](outputs/01_ontology_graph.png)
 
 ---
 
-## Metodologi & Arsitektur Model
-1. **Persiapan Data & Feature Engineering:**
-   - Transformasi `log1p` dan normalisasi pada fitur numerik `Author` dan `Work`, serta pengayaan fitur teks menggunakan **Sentence-BERT** dari judul, kata kunci, dan hierarki topik (`topic → field → domain`).
-   - Fitur historis (`h_index`, `cited_by_count`, `works_count`) dihitung ulang hanya hingga tahun batas tiap tahap untuk mencegah *data leakage*.
-2. **Temporal Split:**
-   - **Data Latih:** Publikasi periode **2020–2024** (sebagian periode akhir disisihkan sebagai validasi untuk *tuning* dan *early stopping*).
-   - **Data Uji:** Menggunakan graf publikasi **2020–2024** untuk memprediksi kolaborasi baru yang muncul pada **2025–2026**.
-3. **Arsitektur GNN (Inductive):**
-   - **Pra-proses:** Proyeksi `Linear + ReLU` per tipe simpul ke dimensi laten yang sama.
-   - **Message Passing (Model Utama):** *Heterogeneous GraphSAGE* (`HeteroConv` dengan `SAGEConv` per relasi, 2 lapisan awal, agregasi `mean`, dan *skip connection* `skip-sum`). Model pembanding meliputi *Heterogeneous GAT* (`GATConv`) serta baseline *transductive* `Node2Vec`.
-   - **Post-proses (*Link Predictor*):** Penggabungan embedding dua peneliti menggunakan perkalian per elemen (*Hadamard*) dan selisih mutlak, lalu diproses melalui MLP 2 lapisan (`Linear + ReLU → Linear`) untuk menghasilkan skor peringkat kolaborasi (dibandingkan dengan *dot-product*).
-4. **Pelatihan & Evaluasi:**
-   - *Loss:* Binary Cross-Entropy dengan *negative sampling* (campuran pasangan acak dan pasangan berdekatan di graf); Optimizer: Adam (`lr = 1e-3`).
-   - *Metrik:* **AUC-ROC**, **Average Precision (AP)**, dan **Hits@K** (dievaluasi terpisah untuk kolaborasi baru vs berulang, serta pasangan *transductive* vs *inductive*).
+## Exploratory Network Analysis (ENA pada Data Graf)
+Analisis ENA dilakukan pada jejaring ko-author internal **UNESA–UNESA** (rincian lengkap pada [outputs/ena_summary.csv](outputs/ena_summary.csv) dan [outputs/ena_top_centrality.csv](outputs/ena_top_centrality.csv)):
+- **Sparsity Ekstrem (99,99567%):** Dari 10.000 peneliti UNESA, sebanyak **729 peneliti (7,29%)** aktif berkolaborasi internal (2.166 edge) dan **9.271 peneliti (92,71%)** terisolasi.
+- **Struktur Topologi (Subgraf Aktif):** Terdapat 34 komponen terhubung dengan *Giant Component* mencakup **628 node (86,1%)**, derajat rata-rata **5,94** (median 4, maks 48), *Average Clustering Coefficient* **0,6538**, dan *Degree Assortativity* **0,2931**.
+- **Homophily vs Heterophily Rate:**
+  - **Domain Ilmu (UNESA–UNESA):** Homophily **84,35%** | Heterophily **15,65%**.
+  - **Field / Bidang Ilmu (UNESA–UNESA):** Homophily **57,66%** | Heterophily **42,34%**.
+  - **Afiliasi Institusi (Seluruh Edge):** Internal UNESA **37,44%** | Lintas Institusi **62,56%**.
+
+![Distribusi Derajat & Centrality](outputs/02_ena_centrality_distribution.png)
+![Subgraf Giant Component](outputs/03_ena_coauthor_network.png)
+![Homophily & Distribusi Temporal](outputs/04_ena_homophily_temporal.png)
+
+---
+
+## Kemajuan Pengerjaan (Fase Pelatihan, Validasi, & Hyperparameter Tuning)
+
+### 1. Arsitektur Model GNN
+- **Model Utama:** *Heterogeneous GraphSAGE* (`HeteroConv` + `SAGEConv` per relasi) dengan *pre-process* `Linear + ReLU`, agregasi `mean`, *skip connection* `skip-sum`, dan *post-process* gabungan `[h_u * h_v, |h_u - h_v|]` → MLP 2 lapisan.
+- **Model Pembanding (sesuai Proposal):** *Heterogeneous GAT* (`GATConv` per relasi), *Dot-Product Decoder*, dan *Node2Vec* (*baseline transductive*).
+- **Skema Pelatihan & Validasi (Anti-Data Leakage):** Graf pesan `2020–2023` (970 pasangan internal UNESA) dengan *message-passing/supervision edge masking* dan *hard + random negative sampling*, divalidasi pada kolaborasi baru internal UNESA tahun **2024** (rasio evaluasi tetap `1:50`, *early stopping* berbasis **Validation AP**).
+
+![Arsitektur Heterogeneous GraphSAGE](outputs/05_gnn_architecture.png)
+
+### 2. Nilai Metrik Fase Latih vs Validasi (`<=2023 → 2024`, Rasio 1:50)
+Rekap lengkap tersedia di [outputs/train_val_metrics_summary.csv](outputs/train_val_metrics_summary.csv):
+
+| Model (Fase Latih `<=2023` → Val `2024`) | Best Epoch | Train Loss | Val Loss | Train AUC | Val AUC | Train AP | Val AP | Val Hits@50 | Val Hits@100 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Hetero GraphSAGE (Tuned)** | **44** | **0.3270** | **0.1924** | **0.9753** | **0.9019** | **0.6847** | **0.2878** | **0.2000** | **0.3105** |
+| Hetero GraphSAGE (Baseline Awal) | 16 | 0.5113 | 0.2340 | 0.8571 | 0.8085 | 0.3025 | 0.1937 | 0.1368 | 0.2421 |
+| Hetero GAT (Baseline Awal) | 18 | 0.5292 | 0.3673 | 0.8967 | 0.7454 | 0.3812 | 0.1217 | 0.1000 | 0.1368 |
+| Hetero GraphSAGE (Dot-Product) | 16 | 0.6961 | 0.6978 | 0.7440 | 0.7322 | 0.0702 | 0.0500 | 0.0158 | 0.0421 |
+
+![Kurva Latih & Validasi Awal](outputs/06_training_validation_curves.png)
+![Kurva Latih & Validasi Sebelum vs Sesudah Tuning](outputs/06b_tuned_train_val_curves.png)
+
+### 3. Temuan Proses Latih & Hasil Hyperparameter Tuning (*GNN Design Space*)
+Sebanyak **15 konfigurasi** diuji mengikuti *GNN Design Space* (rekap di [outputs/tuning_results.csv](outputs/tuning_results.csv)):
+- **Dampak Tuning:** Penambahan `BatchNorm + Dropout 0.2` dan penyesuaian kedalaman pada *Heterogeneous GraphSAGE* meningkatkan **Val AUC dari `0.8085` → `0.9019`** dan **Val AP dari `0.1937` → `0.2878`** (+48,6% relatif). Sementara pada *Heterogeneous GAT (BN + Dropout 0.2)* yang dilatih hingga epoch 54, Val AP mencapai **`0.3013`** (`Val AUC = 0.8750`).
+- **Overfitting:** Pada epoch lanjut, *gap* antara `Train AP (0.6847)` dan `Val AP (0.2878)` cukup lebar akibat sparsity ekstrem dan ukuran pasangan positif yang kecil, sehingga *early stopping* dan regularisasi sangat diperlukan.
+- **Underfitting pada Dot-Product:** Loss tertahan di `~0.696` (`Val AP = 0.0500`), menunjukkan decoder tanpa parameter tidak cukup ekspresif dibandingkan MLP 2 lapisan.
+- **Over-smoothing pada 3 Lapisan:** Penambahan kedalaman menjadi 3 lapisan menurunkan `Val AP` ke `0.1421`, sedangkan 1–2 lapisan dengan `skip-sum` dan agregasi `mean` memberikan performa terbaik.
+
+![Hasil Hyperparameter Tuning GNN Design Space](outputs/07_ablation_tuning.png)
+
+### Tahap Selanjutnya (Menuju Laporan Akhir)
+- Optimalisasi lanjutan (*re-training* penuh pada graf `2020–2024` serta eksperimen *ranking loss* dan fitur struktural pasangan).
+- Pelaporan lengkap evaluasi multi-seed pada data uji **2025–2026** (*transductive*, *inductive*, dan *repeated*), penyusunan daftar rekomendasi kolaborasi lintas bidang internal UNESA, serta pemetaan kepakaran dosen UNESA.
 
 ---
 

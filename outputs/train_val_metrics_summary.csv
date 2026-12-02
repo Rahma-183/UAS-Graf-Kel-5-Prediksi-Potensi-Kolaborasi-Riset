@@ -1,0 +1,6 @@
+Model (Fase Latih <=2023 -> Val 2024),Best Epoch,Train Loss,Val Loss,Train AUC,Val AUC,Gap AUC,Train AP,Val AP,Gap AP,Val Hits@10,Val Hits@50,Val Hits@100,Diagnosis Temuan
+Hetero GraphSAGE (Baseline Awal),16,0.5113,0.234,0.8571,0.8085,0.0486,0.3025,0.1937,0.1088,0.0632,0.1368,0.2421,Generalisasi baik (seimbang antara Train & Validasi)
+Hetero GAT (Baseline Awal),18,0.5292,0.3673,0.8967,0.7454,0.1513,0.3812,0.1217,0.2595,0.0368,0.1,0.1368,Overfitting moderat-tinggi (gap Train-Val lebar; perlu BN/Dropout)
+Hetero GraphSAGE (Dot-Product),16,0.6961,0.6978,0.744,0.7322,0.0117,0.0702,0.05,0.0203,0.0,0.0158,0.0421,Generalisasi baik (seimbang antara Train & Validasi)
+Hetero GraphSAGE (Tuned),44,0.327,0.1924,0.9753,0.9019,0.0734,0.6847,0.2878,0.3969,0.0526,0.2,0.3105,Overfitting moderat-tinggi (gap Train-Val lebar; perlu BN/Dropout)
+Hetero GAT (Tuned),4,1.0452,0.6647,0.8226,0.6788,0.1438,0.1664,0.1082,0.0582,0.0526,0.1053,0.1368,Underfitting (kapasitas decoder/representasi terbatas)

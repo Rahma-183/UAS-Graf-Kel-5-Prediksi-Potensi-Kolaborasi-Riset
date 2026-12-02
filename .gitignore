@@ -1,13 +1,16 @@
-# File soal & template lokal 
+# File soal & template lokal
 UAS-GSD26.docx
 GSD_Template-Proposal.docx
+GSD_Template-Kemajuan.docx
 openalex_indonesia_research_collab.zip
 *.docx
 ~$*
 
-# Cache & file sementara
+# Cache, embedding biner, & file sementara
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
+*.npy
+outputs/cache/
 .DS_Store
 Thumbs.db
