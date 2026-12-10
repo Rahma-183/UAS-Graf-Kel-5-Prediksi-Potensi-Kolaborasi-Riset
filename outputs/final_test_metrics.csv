@@ -1,0 +1,12 @@
+Model,Kelompok Evaluasi,AUC-ROC,AP,Hits@10,Hits@50,Hits@100
+Hetero GraphSAGE (Tuned + MLP),(a) Transductive New [Utama],0.7764 ± 0.0328,0.1198 ± 0.0065,0.0203 ± 0.0076,0.1220 ± 0.0303,0.1850 ± 0.0246
+Hetero GraphSAGE (Tuned + MLP),(b) Inductive New [Tambahan],0.7807 ± 0.0161,0.2020 ± 0.0181,0.0239 ± 0.0052,0.1731 ± 0.0205,0.2256 ± 0.0182
+Hetero GraphSAGE (Tuned + MLP),(c) Repeated [Pembanding],0.9610 ± 0.0105,0.5147 ± 0.0469,0.2519 ± 0.0274,0.5116 ± 0.0593,0.6550 ± 0.0384
+Hetero GAT (Tuned + MLP),(a) Transductive New [Utama],0.8013 ± 0.0258,0.1296 ± 0.0155,0.0142 ± 0.0029,0.1179 ± 0.0255,0.1789 ± 0.0201
+Hetero GAT (Tuned + MLP),(b) Inductive New [Tambahan],0.7777 ± 0.0071,0.2945 ± 0.0267,0.0110 ± 0.0081,0.2974 ± 0.0573,0.3637 ± 0.0263
+Hetero GAT (Tuned + MLP),(c) Repeated [Pembanding],0.9678 ± 0.0066,0.5478 ± 0.0317,0.2829 ± 0.0384,0.5388 ± 0.0145,0.7093 ± 0.0342
+Hetero GraphSAGE (Dot-Product),(a) Transductive New [Utama],0.7337 ± 0.0085,0.0543 ± 0.0024,0.0142 ± 0.0029,0.0346 ± 0.0076,0.0589 ± 0.0115
+Hetero GraphSAGE (Dot-Product),(b) Inductive New [Tambahan],0.6511 ± 0.0584,0.0350 ± 0.0074,0.0000 ± 0.0000,0.0009 ± 0.0013,0.0018 ± 0.0013
+Hetero GraphSAGE (Dot-Product),(c) Repeated [Pembanding],0.8103 ± 0.0068,0.2592 ± 0.0081,0.1512 ± 0.0000,0.2674 ± 0.0251,0.3333 ± 0.0145
+Node2Vec (Transductive Baseline),(a) Transductive New [Utama],0.7283 ± 0.0023,0.0581 ± 0.0024,0.0020 ± 0.0029,0.0366 ± 0.0050,0.0691 ± 0.0125
+Node2Vec (Transductive Baseline),(c) Repeated [Pembanding],0.9850 ± 0.0009,0.5524 ± 0.0245,0.2829 ± 0.0055,0.6628 ± 0.0435,0.8256 ± 0.0329
